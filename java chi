@@ -1,0 +1,93 @@
+// --- String Functions ---
+
+// 1. Reverse
+function reverseString(str) {
+  let result = "";
+  for (let char of str) {
+    result = char + result; // Put the new letter in FRONT of the old ones
+  }
+  return result;
+}
+
+// 2. Count
+function countCharacters(str) {
+  return str.length;
+}
+
+// 3. Capitalize
+function capitalizeWords(sentence) {
+  let words = sentence.split(" ");
+  for (let i = 0; i < words.length; i++) {
+    // Just replace the word with (First Letter Uppercase + the rest)
+    words[i] = words[i][0].toUpperCase() + words[i].substring(1);
+  }
+  return words.join(" ");
+}
+
+// --- Array Functions ---
+
+// 1. Max and Min
+function findMax(arr) {
+  let max = arr[0];
+  for (let num of arr) {
+    if (num > max) max = num;
+  }
+  return max;
+}
+
+function findMin(arr) {
+  let min = arr[0];
+  for (let num of arr) {
+    if (num < min) min = num;
+  }
+  return min;
+}
+
+// 2. Sum
+function sumArray(arr) {
+  let total = 0;
+  for (let num of arr) {
+    total = total + num;
+  }
+  return total;
+}
+
+// 3. Filter (Finding numbers bigger than 10)
+function filterArray(arr) {
+  let filtered = [];
+  for (let num of arr) {
+    if (num > 10) {
+      filtered.push(num);
+    }
+  }
+  return filtered;
+}
+
+// --- Math Functions ---
+
+// 1. Factorial (e.g., 5 * 4 * 3 * 2 * 1)
+function factorial(n) {
+  let result = 1;
+  for (let i = 1; i <= n; i++) {
+    result = result * i;
+  }
+  return result;
+}
+
+// 2. Prime Check
+function isPrime(n) {
+  if (n < 2) return false;
+  for (let i = 2; i < n; i++) {
+    if (n % i === 0) return false; // If it divides evenly, it's not prime
+  }
+  return true;
+}
+
+// 3. Fibonacci (0, 1, 1, 2, 3, 5...)
+function fibonacci(n) {
+  let list = [0, 1];
+  for (let i = 2; i < n; i++) {
+    list[i] = list[i - 1] + list[i - 2];
+  }
+  return list;
+}
